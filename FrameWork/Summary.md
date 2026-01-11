@@ -1,0 +1,32 @@
+# 项目结构概述
+- main.py: 程序入口
+- config.yaml: 配置信息, 用于存放机器人密钥
+- test: 测试性目录, 后续测试功能, 应分别放在插件目录下
+  - recieveHttp.py: 测试性服务器, 打印接收到的http请求, 项目初期用来理顺qq的请求结构
+  - passCallBack.py: 用来通过qq的回调验证, 目前可能有些问题
+  - test.http: 测试qq的api
+- modules: 系统模块, 定义了共用的函数和类
+  - AutoAuth.py: 处理登录信息, 自动获取token
+  - Config.py: 读取项目配置文件
+  - HttpSender.py: 
+    - 定义了全局共用的连接器: `client`
+    - 对私聊发送消息的封装: `sendText2Person`
+  - Logger.py: 定义全局日志
+  - Types.py: 定义了全局类型
+    - MessageType: 消息类型
+      - Person: 单聊消息类型
+      - Group: 群聊消息类型
+    - MessageData: 消息数据
+      - d: 消息数据(`MessageData_d`)
+        - author: 消息发送者(`MessageData_d_Author`)
+          - id: 消息发送者id
+          - user_openid: 消息发送者user_openid
+          - union_openid: 消息发送者union_openid
+        - content: 消息内容
+        - timestamp: 消息时间戳
+        - message_type: 消息类型
+      - t: 事件类型
+      - id: 消息id
+  - Urls.py: 定义了全局的api地址
+- plugins: 插件目录, 每个插件一个目录
+  - PluginBase.py: 插件基类, 插件必须继承该类, 使用元类实现自动注册
